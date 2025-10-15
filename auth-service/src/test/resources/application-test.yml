@@ -1,0 +1,64 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  kafka:
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+      - org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration
+      - org.springframework.kafka.autoconfigure.KafkaAutoConfiguration
+  cloud:
+    config:
+      enabled: false
+  flyway:
+    enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret-key: test-secret-key-for-jwt
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    enabled: false
+
+logging:
+  level:
+    com.darum.auth_service: DEBUG
+
+flyway:
+  enabled: false
+
+app:
+  url: http://localhost:8080
+  key: 9D5gPqS2rT8vBzK4yL1mN6wQxE7aR0tF
+  name: Employment Management System
+
+jwt:
+  expiry:
+    seconds: 180
+
+refresh:
+  token:
+    cookie: refresh-token
+    expiry:
+      seconds: 86400

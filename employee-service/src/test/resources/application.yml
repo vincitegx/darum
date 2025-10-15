@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: employee-service
+  profiles:
+    active: test
+server:
+  port: 0
+
+local:
+  server:
+    port: 0

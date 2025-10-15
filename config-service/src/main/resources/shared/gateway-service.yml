@@ -1,0 +1,68 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    inetutils:
+      timeout-seconds: 10
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=ACCESS_CONTROL_ALLOW_ORIGIN,RETAIN_FIRST
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: auth-service
+              uri: lb:http://auth-service
+              predicates:
+                - Path=/api/auth/**, /api/users
+              filters:
+                - name: Auth
+            - id: employee-service
+              uri: lb:http://employee-service
+              predicates:
+                - Path=/api/employees/**, /api/departments/**
+              filters:
+                - name: Auth
+            - id: openapi
+              uri: http://localhost:${server.port}
+              predicates:
+                - Path=/v3/api-docs/**
+              filters:
+                - RewritePath=/v3/api-docs/(?<path>.*), /$\{path}/v3/api-docs
+springdoc:
+  swagger-ui:
+    urls:
+      - name: auth-service
+        url: /auth-service/v3/api-docs
+      - name: employee-service
+        url: /employee-service/v3/api-docs
+
+logging:
+  level:
+    org.springframework.cloud.gateway.filter.factory.RequestRateLimiterGatewayFilterFactory: DEBUG
+    org.springframework.cloud.gateway.filter.factory.RateLimiterGatewayFilterFactory: DEBUG
+    org.springframework.web.reactive.function.client.ExchangeFilterFunction: DEBUG
+    org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator: INFO
+    org.springframework.cloud.gateway: TRACE
+resilience4j:
+  timelimiter:
+    instances:
+      user:
+        timeout-duration: 3s
+  circuitbreaker:
+    instances:
+      user:
+        register-health-indicator: true
+        event-consumer-buffer-size: 10
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 5
+        failure-rate-threshold: 50
+        waitDurationInOpenState: 5s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true

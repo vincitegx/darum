@@ -1,0 +1,4 @@
+spring:
+  config:
+    name: auth-service
+    uri: http://config-service:8888

@@ -1,0 +1,38 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: employee-service
+  cloud:
+    config:
+      uri: http://config-service:8888
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-service:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+app:
+  url: http://gateway-service:8080
+  key: 9D5gPqS2rT8vBzK4yL1mN6wQxE7aR0tF
+  name: Employment Management System
+
+auth:
+  service:
+    base-url: http://auth-service:8088
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

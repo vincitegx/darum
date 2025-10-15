@@ -1,0 +1,4 @@
+spring:
+  config:
+    name: gateway-service
+    uri: http://config-service:8888

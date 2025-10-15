@@ -1,0 +1,42 @@
+CREATE TABLE users(
+    id BIGSERIAL PRIMARY KEY NOT NULL,
+    public_id UUID UNIQUE DEFAULT gen_random_uuid(),
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    roles VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE refresh_token(
+    id BIGSERIAL PRIMARY KEY NOT NULL,
+    token VARCHAR(50) NOT NULL UNIQUE,
+    user_id BIGINT REFERENCES users (id) ON DELETE CASCADE,
+    expires_at TIMESTAMP NOT NULL
+);
+
+CREATE TABLE departments (
+    id BIGSERIAL PRIMARY KEY NOT NULL,
+    public_id UUID UNIQUE DEFAULT gen_random_uuid(),
+    name VARCHAR(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE employees (
+    id BIGSERIAL PRIMARY KEY NOT NULL,
+    public_id UUID UNIQUE DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    employee_status VARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    department_id BIGINT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_employee_department FOREIGN KEY (department_id) REFERENCES departments (id)
+);
+
+CREATE TABLE notifications (
+    id BIGSERIAL PRIMARY KEY NOT NULL,
+    message VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

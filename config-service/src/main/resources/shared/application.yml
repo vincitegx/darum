@@ -1,0 +1,21 @@
+eureka:
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/darum
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  cloud:
+    config:
+      override-system-properties: false
+
+app:
+  url: http://localhost:8080
+  key: 9D5gPqS2rT8vBzK4yL1mN6wQxE7aR0tF
+  name: Employment Management System

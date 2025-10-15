@@ -1,0 +1,77 @@
+spring:
+  kafka:
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+      - org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration
+      - org.springframework.kafka.autoconfigure.KafkaAutoConfiguration
+  cloud:
+    config:
+      enabled: false
+  flyway:
+    enabled: false
+
+  # H2 in-memory datasource for tests
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    show-sql: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret-key: test-secret-key-for-jwt
+  h2:
+    console:
+      enabled: false
+
+# Disable Eureka client / registration for tests (avoid contacting discovery)
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    enabled: false
+
+
+# Logging: quiet noisy frameworks in tests
+logging:
+  level:
+    root: ERROR
+    org.springframework: ERROR
+    org.springframework.boot.autoconfigure.flyway: OFF
+    org.flywaydb: OFF
+    org.springframework.cloud: ERROR
+    org.springframework.cloud.config: ERROR
+
+flyway:
+  enabled: false
+
+app:
+  url: http://localhost:8080
+  key: 9D5gPqS2rT8vBzK4yL1mN6wQxE7aR0tF
+  name: Employment Management System
+
+jwt:
+  expiry:
+    seconds: 180
+
+refresh:
+  token:
+    cookie: refresh-token
+    expiry:
+      seconds: 86400
+
+auth:
+  service:
+    base-url: http://localhost:8088

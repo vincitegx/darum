@@ -1,0 +1,4 @@
+spring:
+  config:
+    name: employee-service
+    uri: http://config-service:8888

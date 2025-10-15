@@ -1,0 +1,2739 @@
+{
+	"info": {
+		"_postman_id": "4bda2ed2-fc4a-4f37-96a3-1b6457d1632d",
+		"name": "EMS - DARUM",
+		"description": "This is a collection of APIs developed for the Employee Management System.\n\nThe APIs are divided into subfolders which represents the different microservices.\n\n> Developed By - Ogbodu David",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11192575",
+		"_collection_link": "https://blue-trinity-169881.postman.co/workspace/My-Workspace~f57e1676-9c37-4ed2-8ac6-c9f608aa3dd2/collection/11192575-4bda2ed2-fc4a-4f37-96a3-1b6457d1632d?action=share&source=collection_link&creator=11192575"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login User (Admin)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"david@example.com\",\r\n  \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Login User",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"david@example.com\",\r\n  \"password\": \"password\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "refresh-token=0fa9467f-51fd-4685-9935-c74ba62408f5; Path=/; Secure; HttpOnly; SameSite=Strict"
+								},
+								{
+									"key": "Authorization",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzczNjAsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzcxODAsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.uAkYkSgRN-byZ4Syuy52wvUUARWrDBY_9j8-KcDyFQ4"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 17:39:40 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"authToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzczNjAsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzcxODAsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.uAkYkSgRN-byZ4Syuy52wvUUARWrDBY_9j8-KcDyFQ4\",\n    \"user\": {\n        \"id\": \"a85239fa-7280-4a75-9f0e-05c5cab30574\",\n        \"email\": \"david@example.com\"\n    }\n}"
+						},
+						{
+							"name": "Failed Login User",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"david@example.com\",\r\n  \"password\": \"passwor\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 17:46:01 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timeStamp\": \"13-10-2025 06:46:01\",\n    \"status\": \"BAD_REQUEST\",\n    \"message\": \"Incorrect email or password\",\n    \"code\": \"ERR_INCORRECT_CREDENTIALS\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": \"a85239fa-7280-4a75-9f0e-05c5cab30574\",\r\n    \"email\": \"david@example.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/refresh/token",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"refresh",
+								"token"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Failed Refresh Token",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": \"427e04ca-50f4-4fa5-811d-49a4905cd024\",\r\n    \"email\": \"david@example.com\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/auth/refresh/token",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"refresh",
+										"token"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 17:42:47 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timeStamp\": \"13-10-2025 06:42:47\",\n    \"status\": \"FORBIDDEN\",\n    \"message\": \"Please login again !!!\",\n    \"code\": \"-999\"\n}"
+						},
+						{
+							"name": "Successful Refresh Token",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": \"a85239fa-7280-4a75-9f0e-05c5cab30574\",\r\n    \"email\": \"david@example.com\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/auth/refresh/token",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"refresh",
+										"token"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 17:45:11 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"authToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzc2OTEsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzc1MTEsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.ksnpVaRI50TAdDeO1DA_8SVj-IF5VVHKA8zTa4p8-BE\",\n    \"user\": {\n        \"id\": \"a85239fa-7280-4a75-9f0e-05c5cab30574\",\n        \"email\": \"david@example.com\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Logout User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzODIwNDQsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzODE4NjQsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.gpStvRuzQQGOeCUYTftZvAtVfH80Uo2f2jlM6Hp8pik",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/auth/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Logout User",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/auth/logout",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"logout"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "refresh-token=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=/; Secure; HttpOnly; SameSite=Strict"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Length",
+									"value": "0"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 17:40:31 GMT"
+								}
+							],
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Failed Logout User",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/auth/logout",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"logout"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "content-length",
+									"value": "120"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timeStamp\": \"13-10-2025 08:15:24\",\n    \"status\": \"UNAUTHORIZED\",\n    \"message\": \"Invalid or expired token\",\n    \"code\": \"ERR_JWT_EXPIRY\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Login User (Manager)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"yekini@example.com\",\r\n  \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User (Employee)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"babatunde@example.com\",\r\n  \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employees",
+			"item": [
+				{
+					"name": "Departments",
+					"item": [
+						{
+							"name": "Create Department",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzc4MDUsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzc2MjUsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.81ONbc_hxlQ4VSaSADQ_gC9AFUunrd4VHeJ8jOW2-d8",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Marketing\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/departments",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"departments"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Failed Create Department",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"name\": \"Sales\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8080/api/departments",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "transfer-encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:47:54 GMT"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"timeStamp\": \"13-10-2025 06:47:54\",\n    \"status\": \"BAD_REQUEST\",\n    \"message\": \"This department name already exists\",\n    \"code\": \"ERR_DPT_NAME_TAKEN\"\n}"
+								},
+								{
+									"name": "Successful Create Department",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"name\": \"Marketing\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8080/api/departments",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "transfer-encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:48:34 GMT"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": \"ebb988e2-9e48-4d3b-b2fe-4681ec253f04\",\n    \"name\": \"Marketing\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Update Department",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzgwMzAsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzc4NTAsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.SJI3mKdIaqSQ57nz83xbnx7bdyWLn_c34UttMDZ1oSU",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": \"ebb988e2-9e48-4d3b-b2fe-4681ec253f04\",\r\n  \"name\": \"Marketing\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/departments",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"departments"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Sucessful Update Department",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"id\": \"ebb988e2-9e48-4d3b-b2fe-4681ec253f04\",\r\n  \"name\": \"Marketing\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8080/api/departments",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "transfer-encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:51:31 GMT"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": \"ebb988e2-9e48-4d3b-b2fe-4681ec253f04\",\n    \"name\": \"Marketing\"\n}"
+								},
+								{
+									"name": "Failed Update Department",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"id\": \"ebb988e2-9e48-4d3b-b2fe-4681ec253f03\",\r\n  \"name\": \"Marketing\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8080/api/departments",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "transfer-encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:52:00 GMT"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"timeStamp\": \"13-10-2025 06:52:00\",\n    \"status\": \"BAD_REQUEST\",\n    \"message\": \"Department not found with ID\",\n    \"code\": \"ERR_DPT_NOT_FOUND\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Get Department By ID",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzgzNjgsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzgxODgsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.k6ww2RpmR_9xVkwTxNgUyT-HoCi_ONgIhJIMBVNQT4Y",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/departments/ebb988e2-9e48-4d3b-b2fe-4681ec253f04",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"departments",
+										"ebb988e2-9e48-4d3b-b2fe-4681ec253f04"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Failed Get Department By ID (JWT Expiry)",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:8080/api/departments/ebb988e2-9e48-4d3b-b2fe-4681ec253f04",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments",
+												"ebb988e2-9e48-4d3b-b2fe-4681ec253f04"
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "content-length",
+											"value": "120"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"timeStamp\": \"13-10-2025 06:56:08\",\n    \"status\": \"UNAUTHORIZED\",\n    \"message\": \"Invalid or expired token\",\n    \"code\": \"ERR_JWT_EXPIRY\"\n}"
+								},
+								{
+									"name": "Sucessful Get Department By ID",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:8080/api/departments/ebb988e2-9e48-4d3b-b2fe-4681ec253f04",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments",
+												"ebb988e2-9e48-4d3b-b2fe-4681ec253f04"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "transfer-encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:57:21 GMT"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": \"ebb988e2-9e48-4d3b-b2fe-4681ec253f04\",\n    \"name\": \"Marketing\"\n}"
+								},
+								{
+									"name": "Failed Get Department By ID",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:8080/api/departments/ebb988e2-9e48-4d3b-b2fe-4681ec253f03",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments",
+												"ebb988e2-9e48-4d3b-b2fe-4681ec253f03"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "transfer-encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:57:45 GMT"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"timeStamp\": \"13-10-2025 06:57:45\",\n    \"status\": \"BAD_REQUEST\",\n    \"message\": \"Department not found with ID\",\n    \"code\": \"ERR_DPT_NOT_FOUND\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Delete Department",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzgzNjgsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzgxODgsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.k6ww2RpmR_9xVkwTxNgUyT-HoCi_ONgIhJIMBVNQT4Y",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/departments/ebb988e2-9e48-4d3b-b2fe-4681ec253f04",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"departments",
+										"ebb988e2-9e48-4d3b-b2fe-4681ec253f04"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Sucessful Delete Department",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:8080/api/departments/ebb988e2-9e48-4d3b-b2fe-4681ec253f04",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments",
+												"ebb988e2-9e48-4d3b-b2fe-4681ec253f04"
+											]
+										}
+									},
+									"status": "No Content",
+									"code": 204,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:59:09 GMT"
+										}
+									],
+									"cookie": [],
+									"body": null
+								}
+							]
+						},
+						{
+							"name": "Get All Departments",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzNzgwMzAsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzNzc4NTAsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.SJI3mKdIaqSQ57nz83xbnx7bdyWLn_c34UttMDZ1oSU",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/departments?search=M&page=0&size=5",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"departments"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": "M"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "size",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Successful Get All Departments",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:8080/api/departments?search=M&page=0&size=5",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"api",
+												"departments"
+											],
+											"query": [
+												{
+													"key": "search",
+													"value": "M"
+												},
+												{
+													"key": "page",
+													"value": "0"
+												},
+												{
+													"key": "size",
+													"value": "5"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "transfer-encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Vary",
+											"value": "Origin"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Method"
+										},
+										{
+											"key": "Vary",
+											"value": "Access-Control-Request-Headers"
+										},
+										{
+											"key": "X-Content-Type-Options",
+											"value": "nosniff"
+										},
+										{
+											"key": "X-XSS-Protection",
+											"value": "1; mode=block"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, no-store, max-age=0, must-revalidate"
+										},
+										{
+											"key": "Pragma",
+											"value": "no-cache"
+										},
+										{
+											"key": "Expires",
+											"value": "0"
+										},
+										{
+											"key": "X-Frame-Options",
+											"value": "SAMEORIGIN"
+										},
+										{
+											"key": "Referrer-Policy",
+											"value": "no-referrer-when-downgrade"
+										},
+										{
+											"key": "Content-Security-Policy",
+											"value": "default-src 'self' http://localhost:8080"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 13 Oct 2025 17:53:28 GMT"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"content\": [\n        {\n            \"id\": \"ebb988e2-9e48-4d3b-b2fe-4681ec253f04\",\n            \"name\": \"Marketing\"\n        },\n        {\n            \"id\": \"db2ab31c-4728-4903-8be8-3dd2f94b0a53\",\n            \"name\": \"Administrative\"\n        },\n        {\n            \"id\": \"af4105dd-6f34-4a19-b0c0-922bbf0eccd9\",\n            \"name\": \"Human Resources\"\n        }\n    ],\n    \"page\": {\n        \"size\": 5,\n        \"number\": 0,\n        \"totalElements\": 3,\n        \"totalPages\": 1\n    }\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Create Employee",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzODIwNDQsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzODE4NjQsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.gpStvRuzQQGOeCUYTftZvAtVfH80Uo2f2jlM6Hp8pik",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"firstName\": \"Gbenga\",\r\n  \"lastName\": \"Adewale\",\r\n  \"email\": \"adewale@example.com\",\r\n  \"status\": \"ACTIVE\",\r\n  \"departmentId\": \"af4105dd-6f34-4a19-b0c0-922bbf0eccd9\",\r\n  \"password\": \"password\",\r\n  \"role\": \"EMPLOYEE\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/employees",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Failed Create Employee",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"firstName\": \"Gbenga\",\r\n  \"lastName\": \"Adewale\",\r\n  \"email\": \"adewale@example.com\",\r\n  \"status\": \"ACTIVE\",\r\n  \"departmentId\": \"af4105dd-6f34-4a19-b0c0-922bbf0eccd9\",\r\n  \"password\": \"password\",\r\n  \"role\": \"EMPLOYEE\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/employees",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 18:02:47 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timeStamp\": \"13-10-2025 07:02:47\",\n    \"status\": \"FORBIDDEN\",\n    \"message\": \"You don't have enough permission to access this resource\",\n    \"code\": \"FORBIDDEN\"\n}"
+						},
+						{
+							"name": "Successful Create Employee",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"firstName\": \"Gbenga\",\r\n  \"lastName\": \"Adewale\",\r\n  \"email\": \"adewale@example.com\",\r\n  \"status\": \"ACTIVE\",\r\n  \"departmentId\": \"af4105dd-6f34-4a19-b0c0-922bbf0eccd9\",\r\n  \"password\": \"password\",\r\n  \"role\": \"EMPLOYEE\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/employees",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 18:03:45 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"a731d72e-3501-4812-9573-dae9da7c8fb5\",\n    \"userId\": \"1c9ef23c-78e5-472f-ba75-8e874a0b3757\",\n    \"firstName\": \"Gbenga\",\n    \"lastName\": \"Adewale\",\n    \"status\": \"ACTIVE\",\n    \"createdAt\": \"2025-10-13T19:03:43.950501\"\n}"
+						},
+						{
+							"name": "Failed Create Employee",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"firstName\": \"Gbenga\",\r\n  \"lastName\": \"Adewale\",\r\n  \"email\": \"adewale@example.com\",\r\n  \"status\": \"ACTIVE\",\r\n  \"departmentId\": \"af4105dd-6f34-4a19-b0c0-922bbf0eccd9\",\r\n  \"password\": \"password\",\r\n  \"role\": \"EMPLOYEE\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/employees",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 18:59:50 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timeStamp\": \"13-10-2025 07:59:50\",\n    \"status\": \"BAD_REQUEST\",\n    \"message\": \"This email already exist\",\n    \"code\": \"ERR_EMAIL_TAKEN\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Employee",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzODM1ODUsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzODM0MDUsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.mSkM9VnaO7w81rvyDWwzAnkIbEoUTVobseNdYthDg8c",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"employeeId\": \"a731d72e-3501-4812-9573-dae9da7c8fb5\",\r\n    \"firstName\": \"Gbenga\",\r\n    \"lastName\": \"Adewale\",\r\n    \"status\": \"TERMINATED\",\r\n    \"departmentId\": \"af4105dd-6f34-4a19-b0c0-922bbf0eccd9\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/employees",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Update Employee",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"employeeId\": \"a731d72e-3501-4812-9573-dae9da7c8fb5\",\r\n    \"firstName\": \"Gbenga\",\r\n    \"lastName\": \"Adewale\",\r\n    \"status\": \"TERMINATED\",\r\n    \"departmentId\": \"af4105dd-6f34-4a19-b0c0-922bbf0eccd9\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/employees",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 19:23:51 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"a731d72e-3501-4812-9573-dae9da7c8fb5\",\n    \"userId\": \"1c9ef23c-78e5-472f-ba75-8e874a0b3757\",\n    \"firstName\": \"Gbenga\",\n    \"lastName\": \"Adewale\",\n    \"status\": \"TERMINATED\",\n    \"createdAt\": \"2025-10-13T19:03:43.950501\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Employees By Department",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ5ZWtpbmlAZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjoiMmM3MzhiZTktMWJkZi00ZjNiLWJkNGQtNzBhYmUxZDI2MTc1IiwiZXhwIjoxNzYwMzg2MTY1LCJpc3MiOiJFbXBsb3ltZW50IE1hbmFnZW1lbnQgU3lzdGVtIiwiaWF0IjoxNzYwMzg1OTg1LCJyb2xlcyI6WyJST0xFX01BTkFHRVIiXX0.4bmUvEIvr5uqNiU8QD-qCq6z6SpEPKcvL7iwlufKyIY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/employees/department?search&page&size",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"department"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": null
+								},
+								{
+									"key": "page",
+									"value": null
+								},
+								{
+									"key": "size",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Failed Get Employees By Department",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/employees/department?search&page&size",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees",
+										"department"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": null
+										},
+										{
+											"key": "page",
+											"value": null
+										},
+										{
+											"key": "size",
+											"value": null
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 19:27:03 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timeStamp\": \"13-10-2025 08:27:03\",\n    \"status\": \"FORBIDDEN\",\n    \"message\": \"You don't have enough permission to access this resource\",\n    \"code\": \"FORBIDDEN\"\n}"
+						},
+						{
+							"name": "Successful Get Employees By Department",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/employees/department?search&page&size",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees",
+										"department"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": null
+										},
+										{
+											"key": "page",
+											"value": null
+										},
+										{
+											"key": "size",
+											"value": null
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 20:09:09 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"content\": [\n        {\n            \"id\": \"bd6d31da-766d-4c5c-bfa3-9ff30666c784\",\n            \"userId\": \"2c738be9-1bdf-4f3b-bd4d-70abe1d26175\",\n            \"firstName\": \"Abiola\",\n            \"lastName\": \"Yekini\",\n            \"status\": \"ACTIVE\",\n            \"createdAt\": \"2025-10-13T18:36:54.529443\"\n        },\n        {\n            \"id\": \"d6f5f8b8-4532-4fe0-be95-11f1ce88ade9\",\n            \"userId\": \"56e30009-31ed-44d7-a7f4-a116f8b08262\",\n            \"firstName\": \"Jolomi\",\n            \"lastName\": \"Micheal\",\n            \"status\": \"ACTIVE\",\n            \"createdAt\": \"2025-10-13T18:36:54.529443\"\n        }\n    ],\n    \"page\": {\n        \"size\": 10,\n        \"number\": 0,\n        \"totalElements\": 2,\n        \"totalPages\": 1\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Employee By ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ5ZWtpbmlAZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjoiMmM3MzhiZTktMWJkZi00ZjNiLWJkNGQtNzBhYmUxZDI2MTc1IiwiZXhwIjoxNzYwMzg3OTY1LCJpc3MiOiJFbXBsb3ltZW50IE1hbmFnZW1lbnQgU3lzdGVtIiwiaWF0IjoxNzYwMzg3Nzg1LCJyb2xlcyI6WyJST0xFX01BTkFHRVIiXX0.s9t8wc42TP2wjyBqEDixlwpx_w9sFwKVSt1gKxx-Vzk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/employees/bd6d31da-766d-4c5c-bfa3-9ff30666c784",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"bd6d31da-766d-4c5c-bfa3-9ff30666c784"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Failed Get Employee By ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/employees/214f9f51-e5b5-4e9c-b5d5-a696d1995b67",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees",
+										"214f9f51-e5b5-4e9c-b5d5-a696d1995b67"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 19:27:57 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timeStamp\": \"13-10-2025 08:27:57\",\n    \"status\": \"BAD_REQUEST\",\n    \"message\": \"Employee not found\",\n    \"code\": \"ERR_EMPLOYEE_NOT_FOUND\"\n}"
+						},
+						{
+							"name": "Successful Get Employee By ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/employees/bd6d31da-766d-4c5c-bfa3-9ff30666c784",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees",
+										"bd6d31da-766d-4c5c-bfa3-9ff30666c784"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 20:45:22 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"bd6d31da-766d-4c5c-bfa3-9ff30666c784\",\n    \"userId\": \"2c738be9-1bdf-4f3b-bd4d-70abe1d26175\",\n    \"firstName\": \"Abiola\",\n    \"lastName\": \"Yekini\",\n    \"status\": \"ACTIVE\",\n    \"createdAt\": \"2025-10-13T18:36:54.529443\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Employee",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "3792c520-7068-47a8-a6e1-5fa4628ee575",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/employees/3792c520-7068-47a8-a6e1-5fa4628ee575",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"3792c520-7068-47a8-a6e1-5fa4628ee575"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Delete Employee",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/employees/bd6d31da-766d-4c5c-bfa3-9ff30666c784",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees",
+										"bd6d31da-766d-4c5c-bfa3-9ff30666c784"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 20:50:34 GMT"
+								}
+							],
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "Get All Employees",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYXZpZEBleGFtcGxlLmNvbSIsInVzZXJfaWQiOiJhODUyMzlmYS03MjgwLTRhNzUtOWYwZS0wNWM1Y2FiMzA1NzQiLCJleHAiOjE3NjAzODg3NTQsImlzcyI6IkVtcGxveW1lbnQgTWFuYWdlbWVudCBTeXN0ZW0iLCJpYXQiOjE3NjAzODg1NzQsInJvbGVzIjpbIlJPTEVfQURNSU4iXX0.hmGOF5wIavC2NMdGnL4efUPU9RUn2jEK1ee5NPjUNXY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/employees?search=M&page=0&size=1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "M"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Get All Employees",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/employees?search=M&page=0&size=1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"employees"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": "M"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "size",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "transfer-encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-XSS-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, no-store, max-age=0, must-revalidate"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Expires",
+									"value": "0"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "no-referrer-when-downgrade"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self' http://localhost:8080"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 13 Oct 2025 19:24:57 GMT"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"content\": [\n        {\n            \"id\": \"d6f5f8b8-4532-4fe0-be95-11f1ce88ade9\",\n            \"userId\": \"56e30009-31ed-44d7-a7f4-a116f8b08262\",\n            \"firstName\": \"Jolomi\",\n            \"lastName\": \"Micheal\",\n            \"status\": \"ACTIVE\",\n            \"createdAt\": \"2025-10-13T18:36:54.529443\"\n        }\n    ],\n    \"page\": {\n        \"size\": 1,\n        \"number\": 0,\n        \"totalElements\": 1,\n        \"totalPages\": 1\n    }\n}"
+						}
+					]
+				}
+			]
+		}
+	]
+}
